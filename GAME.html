@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultimate Challenge Game</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #111; color: #fff; text-align: center; padding: 50px; }
+  button { padding: 10px 20px; margin: 10px; font-size: 16px; cursor: pointer; }
+  input { padding: 10px; font-size: 16px; margin: 10px; }
+</style>
+</head>
+<body>
+
+<h1>Ultimate Challenge Game</h1>
+<p>Complete all tricky challenges to claim your ultimate reward!</p>
+
+<div id="game">
+  <p id="question">Press Start to begin!</p>
+  <button onclick="startGame()">Start</button>
+</div>
+
+<script>
+let level = 0;
+
+// Tricky levels: mix of fake traps, timers, choices
+const challenges = [
+  { 
+    question: "Level 1: What is not the colour of the sky?", 
+    options: ["Red", "Blue", "Green"], 
+    correct: 1, 
+    trapMsg: "HINT: It's BLUE bruh..."
+  },
+  { 
+    question: "Level 2: What is cos37?", 
+    options: ["3/5", "4/5", "1/2"], 
+    correct: 1, 
+    trapMsg: "BRO U SUCK!!"
+  },
+  { 
+  question: "Level 3: What do you need the most rn??", 
+  input: true, 
+  answer: "*",  // wildcard: accept anything
+  trapMsg: "You need to type something!" 
+},
+
+  { 
+    question: "Level 4: Quick reaction! Press the correct button within 3 seconds", 
+    options: ["Left", "Middle", "Right"], 
+    correct: 2, 
+    timer: 3000, 
+    trapMsg: "Too slow! Time ran out!"
+  },
+  { 
+    question: "Final Level: What is the degree of unsaturation of Benzene?", 
+    input: true, 
+    answer: "4", 
+    trapMsg: "Nah!"
+  }
+];
+
+function startGame() {
+  document.getElementById("game").innerHTML = "";
+  nextChallenge();
+}
+
+function nextChallenge() {
+  if (level >= challenges.length) {
+    // Game won → Rick Roll
+    document.body.innerHTML = "<h2>🎉 Congratulations! You completed the Ultimate Challenge!</h2><p>Claim the reward plzz....</p>";
+    setTimeout(() => {
+      window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ", "_blank");
+    }, 1000);
+    return;
+  }
+
+  const challenge = challenges[level];
+  const gameDiv = document.getElementById("game");
+  gameDiv.innerHTML = "";
+
+  const q = document.createElement("p");
+  q.textContent = challenge.question;
+  gameDiv.appendChild(q);
+
+  if (challenge.input) {
+    const input = document.createElement("input");
+    input.type = "text";
+    input.placeholder = "Your answer";
+    gameDiv.appendChild(input);
+
+    const btn = document.createElement("button");
+    btn.textContent = "Submit";
+    btn.onclick = () => {
+      if (input.value.trim() !== "") {  // accept any non-empty input
+    alert("Nice! You passed this level! 😉"); // optional fun message
+    level++;
+    nextChallenge();
+} else {
+    alert(challenge.trapMsg); // only triggers if input is empty
+}
+
+    };
+    gameDiv.appendChild(btn);
+
+  } else {
+    challenge.options.forEach((opt, i) => {
+      const btn = document.createElement("button");
+      btn.textContent = opt;
+      btn.onclick = () => {
+        if (i === challenge.correct) {
+          if (challenge.timer) clearTimeout(timerId); // clear timer if correct
+          level++;
+          nextChallenge();
+        } else {
+          alert(challenge.trapMsg);
+        }
+      };
+      gameDiv.appendChild(btn);
+    });
+
+    // Timer if exists
+    if (challenge.timer) {
+      var timerId = setTimeout(() => {
+        alert("⏰ Time's up! " + challenge.trapMsg);
+      }, challenge.timer);
+    }
+  }
+}
+</script>
+
+</body>
+</html>
